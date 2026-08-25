@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Global Singles Call">
+<link rel="manifest" href="manifest.json">
+<title>Global Singles Call</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+:root {
+  --bg:#0a0a1a;--card:#14142b;--card2:#1c1c3a;--border:rgba(255,255,255,.06);
+  --t1:#fff;--t2:rgba(255,255,255,.6);--t3:rgba(255,255,255,.3);
+  --accent:#6c5ce7;--accent2:#a29bfe;--pink:#fd79a8;--red:#e94560;
+  --green:#00b894;--gold:#ffd700;--blue:#0984e3;--orange:#e17055;
+  --r:16px;--rs:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);overflow:hidden;height:100vh;width:100vw;display:flex;justify-content:center;align-items:center}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:44px;overflow:hidden;position:relative;box-shadow:0 0 0 3px #222,0 40px 80px rgba(0,0,0,.6)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateX(100%);transition:all .4s cubic-bezier(.4,0,.2,1);pointer-events:none;overflow-y:auto;overflow-x:hidden;background:var(--bg)}.scr::-webkit-scrollbar{display:none}
+.scr.on{opacity:1;transform:translateX(0);pointer-events:auto}.scr.off{opacity:0;transform:translateX(-30%)}
+.sb{height:50px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:12px;font-weight:600;flex-shrink:0}
+.nb{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0;position:relative;z-index:10}
+.nbtn{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:.2s}.nbtn:active{transform:scale(.9)}
+.nt{position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:700;white-space:nowrap}
+.ns{font-size:10px;color:var(--t2);margin-top:1px}
+.nc{display:flex;flex-direction:column;align-items:center}
+.lbl{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;padding:16px 20px 8px;flex-shrink:0}
+.cbtn{width:100%;padding:16px;border-radius:13px;border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}.cbtn:active{transform:scale(.97)}
+.cbtn.p{background:linear-gradient(135deg,var(--accent),#a29bfe);color:#fff;box-shadow:0 8px 30px rgba(108,92,231,.3)}
+.cbtn.g{background:linear-gradient(135deg,var(--green),#55efc4);color:#1a1a2e}
+.cbtn.pk{background:linear-gradient(135deg,var(--pink),#fab1c4);color:#1a1a2e}
+.cbtn.r{background:linear-gradient(135deg,var(--red),#ff6b6b);color:#fff}
+.cbtn.o{background:var(--card2);border:1px solid var(--border);color:var(--t1)}
+.bcta{padding:14px 16px 32px;margin-top:auto;flex-shrink:0}
+.hi{width:134px;height:5px;background:rgba(255,255,255,.15);border-radius:3px;margin:0 auto 6px;position:absolute;bottom:4px;left:50%;transform:translateX(-50%);z-index:100}
+.card{margin:0 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:4px;flex-shrink:0}
+
+/* ============ LOGIN ============ */
+#login{z-index:300;background:var(--bg);justify-content:center;align-items:center;padding:40px 32px;text-align:center;transform:none!important}
+.lg-logo{width:90px;height:90px;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--pink));display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:20px;box-shadow:0 16px 48px rgba(108,92,231,.3);position:relative}
+.lg-logo::after{content:'';position:absolute;inset:-4px;border-radius:28px;border:2px solid rgba(108,92,231,.2)}
+.lg-t{font-size:26px;font-weight:900;margin-bottom:4px}.lg-t .hl{color:var(--gold)}
+.lg-sub{font-size:13px;color:var(--t2);margin-bottom:40px;line-height:1.5}
+.lg-btn{width:100%;max-width:300px;padding:15px 24px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#fff;color:#3c4043;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;transition:.2s}.lg-btn:active{transform:scale(.97)}
+.lg-btn svg{width:18px;height:18px;flex-shrink:0}
+.lg-div{display:flex;align-items:center;gap:14px;margin:18px 0;max-width:300px;width:100%}
+.lg-div::before,.lg-div::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.lg-div span{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:1px}
+.lg-terms{position:absolute;bottom:36px;left:32px;right:32px;font-size:10px;color:var(--t3);line-height:1.6}
+.lg-terms a{color:var(--accent2);text-decoration:none}
+.lg-load{display:none;flex-direction:column;align-items:center;gap:14px}.lg-load.on{display:flex}
+.spinner{width:36px;height:36px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ HOME / MATCHMAKING ============ */
+.hero{margin:4px 16px 0;border-radius:var(--r);background:linear-gradient(135deg,#6c5ce7 0%,#a29bfe 50%,#fd79a8 100%);padding:22px 18px;position:relative;overflow:hidden;flex-shrink:0}
+.hero::before{content:'';position:absolute;top:-40%;right:-15%;width:160px;height:160px;background:rgba(255,255,255,.1);border-radius:50%}
+.hero-t{font-size:20px;font-weight:900;line-height:1.2;position:relative;z-index:1}
+.hero-t .hl{color:var(--gold)}
+.hero-s{font-size:12px;opacity:.85;margin-top:5px;position:relative;z-index:1}
+.match-scroll{display:flex;gap:12px;padding:0 16px;overflow-x:auto;flex-shrink:0;scroll-snap-type:x mandatory}.match-scroll::-webkit-scrollbar{display:none}
+.match-card{min-width:260px;border-radius:var(--r);background:var(--card);border:1px solid var(--border);overflow:hidden;flex-shrink:0;scroll-snap-align:start;cursor:pointer;transition:.2s}
+.match-card:active{transform:scale(.97)}
+.mc-img{height:180px;position:relative;overflow:hidden}
+.mc-img .avatar{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px}
+.mc-badge{position:absolute;top:10px;left:10px;display:flex;gap:6px}
+.mc-badge span{padding:4px 8px;border-radius:8px;font-size:10px;font-weight:600;backdrop-filter:blur(8px)}
+.mc-badge .online{background:rgba(0,184,148,.8);color:#fff}
+.mc-badge .verified{background:rgba(108,92,231,.8);color:#fff}
+.mc-badge .dist{background:rgba(0,0,0,.5);color:var(--t2)}
+.mc-match{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:8px;background:rgba(253,121,168,.9);color:#fff;font-size:11px;font-weight:700}
+.mc-body{padding:14px}
+.mc-name{font-size:15px;font-weight:700}.mc-age{font-weight:400;color:var(--t2);font-size:13px}
+.mc-desc{font-size:12px;color:var(--t2);margin-top:4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.mc-tag{padding:4px 10px;border-radius:20px;font-size:10px;font-weight:500;background:rgba(108,92,231,.15);color:var(--accent2)}
+.mc-tag.lang{background:rgba(0,184,148,.15);color:var(--green)}
+.mc-actions{display:flex;gap:8px;padding:0 14px 14px}
+.mc-act{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--t1);font-size:12px;font-weight:600;cursor:pointer;text-align:center;font-family:inherit;transition:.2s}.mc-act:active{transform:scale(.95)}
+.mc-act.call{background:linear-gradient(135deg,var(--green),#55efc4);border:none;color:#1a1a2e}
+
+/* ============ RADAR MAP ============ */
+.map-container{flex:1;margin:0 16px;border-radius:var(--r);background:linear-gradient(180deg,#0d1b2a,#1a2332);position:relative;overflow:hidden;min-height:300px}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px}
+.map-dot{position:absolute;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:.3s;z-index:2}
+.map-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(108,92,231,.3);animation:mpulse 2s ease-out infinite}
+@keyframes mpulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.8);opacity:0}}
+.map-dot .label{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;white-space:nowrap;color:var(--t2);background:rgba(0,0,0,.6);padding:2px 6px;border-radius:4px}
+.map-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:14px;height:14px;background:var(--accent);border-radius:50%;z-index:3;box-shadow:0 0 20px rgba(108,92,231,.4)}
+.map-center::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--accent);animation:mpulse 3s ease-out infinite}
+.map-filters{display:flex;gap:8px;padding:0 16px;margin-top:12px;overflow-x:auto;flex-shrink:0}.map-filters::-webkit-scrollbar{display:none}
+.map-f{padding:8px 14px;border-radius:20px;font-size:11px;font-weight:600;background:var(--card);border:1px solid var(--border);color:var(--t2);white-space:nowrap;cursor:pointer;transition:.2s}
+.map-f.on{background:rgba(108,92,231,.15);border-color:var(--accent);color:var(--accent2)}
+
+/* ============ VIDEO CALL ============ */
+.call-screen{background:#000;z-index:100!important}
+.call-bg{position:absolute;inset:0;background:linear-gradient(180deg,#1a1a2e 0%,#0a0a1a 100%);display:flex;align-items:center;justify-content:center}
+.call-avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--accent));display:flex;align-items:center;justify-content:center;font-size:56px;border:4px solid rgba(255,255,255,.1)}
+.call-info{position:absolute;top:60px;left:50%;transform:translateX(-50%);text-align:center;z-index:5}
+.call-name{font-size:18px;font-weight:700}.call-status{font-size:11px;color:var(--green);margin-top:2px}
+.call-duration{font-size:13px;color:var(--t2);margin-top:4px}
+.call-subtitle{position:absolute;bottom:160px;left:16px;right:16px;z-index:5}
+.sub-original{background:rgba(0,0,0,.7);backdrop-filter:blur(8px);padding:10px 14px;border-radius:10px;margin-bottom:6px;border-left:3px solid var(--accent)}
+.sub-translated{background:rgba(0,0,0,.7);backdrop-filter:blur(8px);padding:10px 14px;border-radius:10px;border-left:3px solid var(--green)}
+.sub-lang{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.sub-text{font-size:14px;font-weight:500;line-height:1.4}
+.call-controls{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:center;gap:16px;z-index:5}
+.call-btn{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:none;transition:.2s}
+.call-btn:active{transform:scale(.9)}
+.call-btn.mute{background:rgba(255,255,255,.15);color:#fff}
+.call-btn.lang-swap{background:rgba(108,92,231,.3);color:var(--accent2)}
+.call-btn.end{background:var(--red);color:#fff;width:64px;height:64px}
+.call-btn.safety{background:rgba(0,184,148,.2);color:var(--green)}
+.call-lang-bar{position:absolute;bottom:120px;left:16px;right:16px;display:flex;gap:6px;z-index:5}
+.cl-tag{padding:6px 10px;border-radius:8px;font-size:10px;font-weight:600;background:rgba(255,255,255,.1);color:var(--t2);cursor:pointer;transition:.2s;border:1px solid transparent}
+.cl-tag.on{background:rgba(108,92,231,.2);border-color:var(--accent);color:var(--accent2)}
+
+/* ============ SAFETY SHIELD ============ */
+.shield-card{margin:0 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;flex-shrink:0}
+.sh-row{display:flex;align-items:center;gap:12px;padding:12px 0}
+.sh-row+.sh-row{border-top:1px solid rgba(255,255,255,.04)}
+.sh-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sh-icon.green{background:rgba(0,184,148,.15);color:var(--green)}
+.sh-icon.purple{background:rgba(108,92,231,.15);color:var(--accent2)}
+.sh-icon.red{background:rgba(233,69,96,.15);color:var(--red)}
+.sh-icon.gold{background:rgba(255,215,0,.15);color:var(--gold)}
+.sh-info{flex:1}.sh-title{font-size:13px;font-weight:600}.sh-desc{font-size:11px;color:var(--t3);margin-top:1px}
+.sh-status{font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px}
+.sh-status.on{background:rgba(0,184,148,.15);color:var(--green)}
+.sh-status.warn{background:rgba(233,69,96,.15);color:var(--red)}
+
+/* ============ PREMIUM ============ */
+.pre-hero{margin:0 16px;border-radius:var(--r);background:linear-gradient(135deg,#ffd700 0%,#ff8c00 50%,#e17055 100%);padding:28px 20px;text-align:center;position:relative;overflow:hidden;flex-shrink:0}
+.pre-hero::before{content:'';position:absolute;top:-50%;right:-20%;width:200px;height:200px;background:rgba(255,255,255,.1);border-radius:50%}
+.pre-crown{font-size:48px;margin-bottom:8px;position:relative;z-index:1}
+.pre-title{font-size:22px;font-weight:900;position:relative;z-index:1;color:#1a1a2e}
+.pre-sub{font-size:12px;opacity:.8;margin-top:4px;position:relative;z-index:1;color:#1a1a2e}
+.pre-price{margin:20px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;text-align:center;flex-shrink:0}
+.pre-amount{font-size:42px;font-weight:900;color:var(--gold)}.pre-amount span{font-size:16px;font-weight:500;color:var(--t2)}
+.pre-period{font-size:13px;color:var(--t2);margin-top:4px}
+.pre-features{margin:0 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:4px;flex-shrink:0}
+.pre-feat{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.pre-feat+.pre-feat{border-top:1px solid rgba(255,255,255,.04)}
+.pre-feat .icon{font-size:20px;width:28px;text-align:center}
+.pre-feat .text{font-size:13px;font-weight:500;flex:1}
+
+/* ============ PROFILE ============ */
+.prof-header{text-align:center;padding:20px 16px;flex-shrink:0}
+.prof-avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--pink));display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto;border:3px solid rgba(108,92,231,.3)}
+.prof-name{font-size:20px;font-weight:700;margin-top:12px}.prof-age{color:var(--t2);font-weight:400}
+.prof-bio{font-size:13px;color:var(--t2);margin-top:6px;padding:0 20px;line-height:1.5}
+.prof-tags{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap;padding:0 16px}
+.prof-tag{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:500;background:rgba(108,92,231,.15);color:var(--accent2)}
+.prof-tag.lang{background:rgba(0,184,148,.15);color:var(--green)}
+.prof-stats{display:flex;gap:12px;padding:0 16px;margin-top:16px;flex-shrink:0}
+.prof-stat{flex:1;text-align:center;padding:14px 8px;background:var(--card);border:1px solid var(--border);border-radius:var(--rs)}
+.prof-stat .num{font-size:20px;font-weight:800;color:var(--accent2)}
+.prof-stat .label{font-size:10px;color:var(--t3);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+
+/* ============ DRAWER ============ */
+.dov{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:200;opacity:0;pointer-events:none;transition:.3s}.dov.on{opacity:1;pointer-events:auto}
+.drw{position:absolute;top:0;left:0;width:300px;height:100%;background:#0e0e24;z-index:201;transform:translateX(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;border-right:1px solid var(--border)}.drw.on{transform:translateX(0)}
+.drw-h{padding:56px 22px 22px;background:linear-gradient(135deg,rgba(108,92,231,.1),var(--bg));border-bottom:1px solid var(--border)}
+.drw-av{width:52px;height:52px;border-radius:50%;overflow:hidden;margin-bottom:12px;border:2px solid rgba(108,92,231,.3);background:linear-gradient(135deg,var(--accent),var(--pink));display:flex;align-items:center;justify-content:center;font-size:22px}
+.drw-av img{width:100%;height:100%;object-fit:cover}
+.drw-name{font-size:16px;font-weight:700}.drw-email{font-size:11px;color:var(--t3);margin-top:1px}
+.drw-body{flex:1;padding:10px 0;overflow-y:auto}
+.drw-lbl{font-size:9px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;padding:12px 22px 6px}
+.drw-item{display:flex;align-items:center;gap:12px;padding:12px 22px;cursor:pointer;transition:.2s;color:var(--t2);font-size:13px;font-weight:500}.drw-item:active{background:rgba(255,255,255,.04)}
+.drw-item.active{background:rgba(108,92,231,.1);color:var(--accent2);border-right:3px solid var(--accent)}
+.drw-item .ico{font-size:16px;width:22px;text-align:center}
+.drw-item .badge{margin-left:auto;background:var(--pink);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px}
+.drw-div{height:1px;background:rgba(255,255,255,.04);margin:6px 0}
+.drw-item.out{color:var(--red)}
+.drw-ft{padding:14px 22px 28px;border-top:1px solid var(--border)}
+.drw-ver{font-size:10px;color:var(--t3);text-align:center}
+
+/* ============ BOTTOM NAV ============ */
+.btm-nav{position:absolute;bottom:0;left:0;right:0;height:64px;background:rgba(14,14,36,.95);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;z-index:50;padding-bottom:8px}
+.btm-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:.2s;color:var(--t3);font-size:10px;font-weight:500}
+.btm-item.on{color:var(--accent2)}
+.btm-item .bico{font-size:20px}
+
+@media(max-height:750px){.phone{height:100vh;border-radius:0;box-shadow:none}}
+@media(max-width:420px){.phone{width:100vw;border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<!-- ======== LOGIN ======== -->
+<div class="scr on" id="login" style="transform:none">
+  <div class="lg-logo">🌍</div>
+  <div class="lg-t">Global Singles <span class="hl">Call</span></div>
+  <div class="lg-sub">Date across borders.<br>Speak every language.</div>
+  <div id="loginBtns">
+    <button class="lg-btn" onclick="doGoogleLogin()">
+      <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Sign in with Google
+    </button>
+    <div class="lg-div"><span>or</span></div>
+    <button class="cbtn o" style="max-width:300px;margin:0 auto" onclick="doGuestLogin()">Continue as Guest</button>
+  </div>
+  <div class="lg-load" id="loginLoad"><div class="spinner"></div><div style="font-size:13px;color:var(--t2)">Signing you in...</div></div>
+  <div class="lg-terms">By continuing, you agree to our <a href="#">Terms</a> & <a href="#">Privacy Policy</a></div>
+</div>
+
+<!-- ======== DRAWER ======== -->
+<div class="dov" id="dov" onclick="closeDrw()"></div>
+<div class="drw" id="drw">
+  <div class="drw-h">
+    <div class="drw-av" id="drwAv">🌍</div>
+    <div class="drw-name" id="drwName">Alex Chen</div>
+    <div class="drw-email" id="drwEmail">alex@gmail.com</div>
+  </div>
+  <div class="drw-body">
+    <div class="drw-lbl">Discover</div>
+    <div class="drw-item active" data-s="1" onclick="closeDrw();goTo(1)"><span class="ico">💕</span> Matchmaking Hall</div>
+    <div class="drw-item" data-s="2" onclick="closeDrw();goTo(2)"><span class="ico">🗺️</span> Global Radar Map</div>
+    <div class="drw-lbl">Communication</div>
+    <div class="drw-item" data-s="3" onclick="closeDrw();goTo(3)"><span class="ico">📹</span> AI Video Call</div>
+    <div class="drw-item" data-s="4" onclick="closeDrw();goTo(4)"><span class="ico">🛡️</span> Safety Shield</div>
+    <div class="drw-lbl">Account</div>
+    <div class="drw-item" data-s="5" onclick="closeDrw();goTo(5)"><span class="ico">👤</span> My Profile</div>
+    <div class="drw-item" data-s="6" onclick="closeDrw();goTo(6)"><span class="ico">👑</span> Premium Plan</div>
+    <div class="drw-item" onclick="closeDrw()"><span class="ico">⚙️</span> Settings</div>
+    <div class="drw-item" onclick="closeDrw()"><span class="ico">❓</span> Help Center</div>
+    <div class="drw-div"></div>
+    <div class="drw-item out" onclick="doLogout()"><span class="ico">🚪</span> Logout</div>
+  </div>
+  <div class="drw-ft"><div class="drw-ver">Global Singles Call v1.0</div></div>
+</div>
+
+<!-- ======== S1: MATCHMAKING HALL ======== -->
+<div class="scr" id="s1">
+  <div class="sb"><span>18:30</span><span style="font-size:11px">📶 📡 🔋</span></div>
+  <div class="nb">
+    <div class="nbtn" onclick="openDrw()">☰</div>
+    <div class="nc"><div class="nt">💕 Matchmaking Hall</div><div class="ns">AI-Powered Matching</div></div>
+    <div class="nbtn" onclick="openDrw()">🔔</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-t">Find Your <span class="hl">Perfect Match</span><br>Across Borders</div>
+    <div class="hero-s">12,847 singles online now from 30+ countries</div>
+  </div>
+
+  <div class="lbl">AI Recommended Matches</div>
+  <div class="match-scroll">
+    <div class="match-card" onclick="goTo(5)">
+      <div class="mc-img" style="background:linear-gradient(135deg,#fd79a8,#e84393)">
+        <div class="avatar">👩</div>
+        <div class="mc-badge"><span class="online">● Online</span><span class="verified">✓ Verified</span></div>
+        <div class="mc-match">98% Match</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-name">Yuki Tanaka <span class="mc-age">26</span></div>
+        <div class="mc-desc">Tokyo-based illustrator who loves jazz music and cooking Italian food. Looking for someone to practice English with!</div>
+        <div class="mc-tags">
+          <span class="mc-tag lang">🇯🇵 Japanese</span>
+          <span class="mc-tag lang">🇬🇧 Learning English</span>
+          <span class="mc-tag">🎨 Art</span>
+          <span class="mc-tag">🎵 Jazz</span>
+        </div>
+      </div>
+      <div class="mc-actions">
+        <button class="mc-act" onclick="event.stopPropagation()">💬 Chat</button>
+        <button class="mc-act call" onclick="event.stopPropagation();goTo(3)">📹 Call</button>
+      </div>
+    </div>
+
+    <div class="match-card" onclick="goTo(5)">
+      <div class="mc-img" style="background:linear-gradient(135deg,#0984e3,#74b9ff)">
+        <div class="avatar">👨</div>
+        <div class="mc-badge"><span class="online">● Online</span><span class="verified">✓ Verified</span></div>
+        <div class="mc-match">95% Match</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-name">Carlos Rivera <span class="mc-age">28</span></div>
+        <div class="mc-desc">Music producer from Mexico City. Speaks Spanish & English. Wants to learn Korean and Japanese.</div>
+        <div class="mc-tags">
+          <span class="mc-tag lang">🇲🇽 Spanish</span>
+          <span class="mc-tag lang">🇰🇷 Learning Korean</span>
+          <span class="mc-tag">🎵 Music</span>
+          <span class="mc-tag">✈️ Travel</span>
+        </div>
+      </div>
+      <div class="mc-actions">
+        <button class="mc-act" onclick="event.stopPropagation()">💬 Chat</button>
+        <button class="mc-act call" onclick="event.stopPropagation();goTo(3)">📹 Call</button>
+      </div>
+    </div>
+
+    <div class="match-card" onclick="goTo(5)">
+      <div class="mc-img" style="background:linear-gradient(135deg,#00b894,#55efc4)">
+        <div class="avatar">👩</div>
+        <div class="mc-badge"><span class="online">● Online</span></div>
+        <div class="mc-match">92% Match</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-name">Sophie Dubois <span class="mc-age">24</span></div>
+        <div class="mc-desc">Parisian chef who adores Cantonese cuisine. Wants to learn Cantonese and travel across Asia.</div>
+        <div class="mc-tags">
+          <span class="mc-tag lang">🇫🇷 French</span>
+          <span class="mc-tag lang">🇭🇰 Learning Cantonese</span>
+          <span class="mc-tag">🍳 Cooking</span>
+          <span class="mc-tag">📸 Photography</span>
+        </div>
+      </div>
+      <div class="mc-actions">
+        <button class="mc-act" onclick="event.stopPropagation()">💬 Chat</button>
+        <button class="mc-act call" onclick="event.stopPropagation();goTo(3)">📹 Call</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lbl">Trending Near You</div>
+  <div class="match-scroll">
+    <div class="match-card" onclick="goTo(5)">
+      <div class="mc-img" style="background:linear-gradient(135deg,#fdcb6e,#e17055)">
+        <div class="avatar">👨</div>
+        <div class="mc-badge"><span class="dist">📍 2.4 km</span></div>
+        <div class="mc-match">88% Match</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-name">Ji-hoon Park <span class="mc-age">27</span></div>
+        <div class="mc-desc">Seoul-based tech entrepreneur. Fluent in Korean & English. Learning Mandarin Chinese.</div>
+        <div class="mc-tags">
+          <span class="mc-tag lang">🇰🇷 Korean</span>
+          <span class="mc-tag lang">🇨🇳 Learning Chinese</span>
+          <span class="mc-tag">💻 Tech</span>
+        </div>
+      </div>
+      <div class="mc-actions">
+        <button class="mc-act" onclick="event.stopPropagation()">💬 Chat</button>
+        <button class="mc-act call" onclick="event.stopPropagation();goTo(3)">📹 Call</button>
+      </div>
+    </div>
+
+    <div class="match-card" onclick="goTo(5)">
+      <div class="mc-img" style="background:linear-gradient(135deg,#a29bfe,#6c5ce7)">
+        <div class="avatar">👩</div>
+        <div class="mc-badge"><span class="online">● Online</span><span class="verified">✓ Verified</span></div>
+        <div class="mc-match">85% Match</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-name">Maria Silva <span class="mc-age">25</span></div>
+        <div class="mc-desc">Brazilian dancer who loves K-pop. Wants to learn Korean and teach Portuguese.</div>
+        <div class="mc-tags">
+          <span class="mc-tag lang">🇧🇷 Portuguese</span>
+          <span class="mc-tag lang">🇰🇷 Learning Korean</span>
+          <span class="mc-tag">💃 Dance</span>
+        </div>
+      </div>
+      <div class="mc-actions">
+        <button class="mc-act" onclick="event.stopPropagation()">💬 Chat</button>
+        <button class="mc-act call" onclick="event.stopPropagation();goTo(3)">📹 Call</button>
+      </div>
+    </div>
+  </div>
+  <div style="height:80px"></div>
+</div>
+
+<!-- ======== S2: GLOBAL RADAR MAP ======== -->
+<div class="scr" id="s2">
+  <div class="sb"><span>18:30</span><span style="font-size:11px">📶 📡 🔋</span></div>
+  <div class="nb">
+    <div class="nbtn" onclick="openDrw()">☰</div>
+    <div class="nc"><div class="nt">🗺️ Global Radar</div><div class="ns">12,847 Online</div></div>
+    <div class="nbtn" onclick="goTo(1)">🔍</div>
+  </div>
+
+  <div class="map-container">
+    <div class="map-grid"></div>
+    <div class="map-center"></div>
+    <div class="map-dot" style="top:25%;left:70%;background:linear-gradient(135deg,#fd79a8,#e84393)" onclick="goTo(5)">👩<div class="label">Tokyo · 2,800 km</div></div>
+    <div class="map-dot" style="top:45%;left:25%;background:linear-gradient(135deg,#0984e3,#74b9ff)" onclick="goTo(5)">👨<div class="label">Mexico City · 14,200 km</div></div>
+    <div class="map-dot" style="top:60%;left:55%;background:linear-gradient(135deg,#00b894,#55efc4)" onclick="goTo(5)">👩<div class="label">Paris · 9,600 km</div></div>
+    <div class="map-dot" style="top:30%;left:40%;background:linear-gradient(135deg,#fdcb6e,#e17055)" onclick="goTo(5)">👨<div class="label">Seoul · 2,100 km</div></div>
+    <div class="map-dot" style="top:70%;left:30%;background:linear-gradient(135deg,#a29bfe,#6c5ce7)" onclick="goTo(5)">👩<div class="label">São Paulo · 18,300 km</div></div>
+    <div class="map-dot" style="top:15%;left:50%;background:linear-gradient(135deg,#e84393,#fd79a8)" onclick="goTo(5)">👩<div class="label">London · 9,400 km</div></div>
+    <div class="map-dot" style="top:50%;left:80%;background:linear-gradient(135deg,#00cec9,#81ecec)" onclick="goTo(5)">👨<div class="label">Sydney · 7,900 km</div></div>
+    <div class="map-dot" style="top:40%;left:15%;background:linear-gradient(135deg,#ff7675,#d63031)" onclick="goTo(5)">👩<div class="label">New York · 12,900 km</div></div>
+  </div>
+
+  <div class="map-filters">
+    <div class="map-f on">🌍 Global</div>
+    <div class="map-f" onclick="this.classList.toggle('on')">🏙️ Local</div>
+    <div class="map-f" onclick="this.classList.toggle('on')">🌏 Asia</div>
+    <div class="map-f" onclick="this.classList.toggle('on')">🗣️ Language Match</div>
+    <div class="map-f" onclick="this.classList.toggle('on')">💕 High Compatibility</div>
+    <div class="map-f" onclick="this.classList.toggle('on')">🟢 Online Now</div>
+  </div>
+
+  <div style="height:80px"></div>
+</div>
+
+<!-- ======== S3: AI VIDEO CALL ======== -->
+<div class="scr call-screen" id="s3">
+  <div class="call-bg">
+    <div class="call-avatar">👩</div>
+  </div>
+  <div class="call-info">
+    <div class="call-name">Yuki Tanaka</div>
+    <div class="call-status">● Connected</div>
+    <div class="call-duration" id="callDur">03:42</div>
+  </div>
+
+  <div class="call-subtitle">
+    <div class="sub-original">
+      <div class="sub-lang">🇯🇵 Japanese — Original</div>
+      <div class="sub-text" id="subOrig">今日はとても天气がいいですね！一緒に散歩しませんか？</div>
+    </div>
+    <div class="sub-translated">
+      <div class="sub-lang">🇬🇧 English — AI Translation</div>
+      <div class="sub-text" id="subTrans">The weather is so nice today! Would you like to go for a walk together?</div>
+    </div>
+  </div>
+
+  <div class="call-lang-bar">
+    <div class="cl-tag on">🇯🇵 → 🇬🇧</div>
+    <div class="cl-tag" onclick="this.classList.toggle('on')">🇰🇷 → 🇬🇧</div>
+    <div class="cl-tag" onclick="this.classList.toggle('on')">🇫🇷 → 🇬🇧</div>
+    <div class="cl-tag" onclick="this.classList.toggle('on')">🇭🇰 → 🇬🇧</div>
+    <div class="cl-tag" onclick="this.classList.toggle('on')">🇪🇸 → 🇬🇧</div>
+  </div>
+
+  <div class="call-controls">
+    <div class="call-btn mute" onclick="this.classList.toggle('on');this.style.background=this.classList.contains('on')?'var(--red)':''">🎤</div>
+    <div class="call-btn lang-swap">🔄</div>
+    <div class="call-btn end" onclick="goTo(1)">📞</div>
+    <div class="call-btn safety" onclick="goTo(4)">🛡️</div>
+    <div class="call-btn mute" onclick="this.classList.toggle('on');this.style.background=this.classList.contains('on')?'var(--red)':''">📹</div>
+  </div>
+  <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--t3);z-index:5">🔒 End-to-End Encrypted · AI Noise Cancellation Active</div>
+</div>
+
+<!-- ======== S4: SAFETY SHIELD ======== -->
+<div class="scr" id="s4">
+  <div class="sb"><span>18:30</span><span style="font-size:11px">📶 📡 🔋</span></div>
+  <div class="nb">
+    <div class="nbtn" onclick="goTo(3)">←</div>
+    <div class="nc"><div class="nt">🛡️ Safety Shield</div><div class="ns">AI Protection Active</div></div>
+    <div style="width:38px"></div>
+  </div>
+
+  <div style="text-align:center;padding:10px 16px;flex-shrink:0">
+    <div style="font-size:48px;margin-bottom:8px">🛡️</div>
+    <div style="font-size:18px;font-weight:800;color:var(--green)">All Systems Protected</div>
+    <div style="font-size:12px;color:var(--t2);margin-top:4px">Your safety is our top priority</div>
+  </div>
+
+  <div class="lbl">Identity Verification</div>
+  <div class="shield-card">
+    <div class="sh-row">
+      <div class="sh-icon green">✓</div>
+      <div class="sh-info"><div class="sh-title">Face Verification</div><div class="sh-desc">AI real-time face scan confirmed</div></div>
+      <div class="sh-status on">Score: 98%</div>
+    </div>
+    <div class="sh-row">
+      <div class="sh-icon purple">🔒</div>
+      <div class="sh-info"><div class="sh-title">Identity Score</div><div class="sh-desc">Profile authenticity verified by AI</div></div>
+      <div class="sh-status on">98%</div>
+    </div>
+    <div class="sh-row">
+      <div class="sh-icon gold">📱</div>
+      <div class="sh-info"><div class="sh-title">Phone Verified</div><div class="sh-desc">Mobile number confirmed</div></div>
+      <div class="sh-status on">Verified</div>
+    </div>
+  </div>
+
+  <div class="lbl">Real-Time Protection</div>
+  <div class="shield-card">
+    <div class="sh-row">
+      <div class="sh-icon green">🛡️</div>
+      <div class="sh-info"><div class="sh-title">Anti-Scam Detection</div><div class="sh-desc">Monitoring for financial fraud attempts</div></div>
+      <div class="sh-status on">Active</div>
+    </div>
+    <div class="sh-row">
+      <div class="sh-icon red">🚫</div>
+      <div class="sh-info"><div class="sh-title">Sensitive Word Filter</div><div class="sh-desc">Blocking harmful & scam keywords</div></div>
+      <div class="sh-status on">Active</div>
+    </div>
+    <div class="sh-row">
+      <div class="sh-icon purple">📸</div>
+      <div class="sh-info"><div class="sh-title">Anti-Screenshot</div><div class="sh-desc">Preventing unauthorized screen capture</div></div>
+      <div class="sh-status on">Active</div>
+    </div>
+    <div class="sh-row">
+      <div class="sh-icon green">🔐</div>
+      <div class="sh-info"><div class="sh-title">End-to-End Encryption</div><div class="sh-desc">All calls are fully encrypted</div></div>
+      <div class="sh-status on">Active</div>
+    </div>
+  </div>
+
+  <div class="lbl">AI Background Noise Cancellation</div>
+  <div class="shield-card">
+    <div class="sh-row">
+      <div class="sh-icon green">🎙️</div>
+      <div class="sh-info"><div class="sh-title">AI Noise Filter</div><div class="sh-desc">Intelligently filtering background noise</div></div>
+      <div class="sh-status on">Active</div>
+    </div>
+    <div class="sh-row">
+      <div class="sh-icon purple">🔊</div>
+      <div class="sh-info"><div class="sh-title">Voice Clarity Enhancement</div><div class="sh-desc">Boosting voice recognition accuracy</div></div>
+      <div class="sh-status on">Active</div>
+    </div>
+  </div>
+  <div style="height:30px"></div>
+</div>
+
+<!-- ======== S5: PROFILE ======== -->
+<div class="scr" id="s5">
+  <div class="sb"><span>18:30</span><span style="font-size:11px">📶 📡 🔋</span></div>
+  <div class="nb">
+    <div class="nbtn" onclick="goTo(1)">←</div>
+    <div class="nc"><div class="nt">Profile</div></div>
+    <div class="nbtn">✏️</div>
+  </div>
+
+  <div class="prof-header">
+    <div class="prof-avatar">👩</div>
+    <div class="prof-name">Yuki Tanaka <span class="mc-age">26</span></div>
+    <div class="prof-bio">Tokyo-based illustrator who loves jazz music and cooking Italian food. Looking for someone to practice English with! 🎨✨</div>
+    <div class="prof-tags">
+      <span class="prof-tag lang">🇯🇵 Japanese (Native)</span>
+      <span class="prof-tag lang">🇬🇧 English (B2)</span>
+      <span class="prof-tag">🎨 Art</span>
+      <span class="prof-tag">🎵 Jazz</span>
+      <span class="prof-tag">🍳 Cooking</span>
+      <span class="prof-tag">✈️ Travel</span>
+    </div>
+  </div>
+
+  <div class="prof-stats">
+    <div class="prof-stat"><div class="num">98%</div><div class="label">Identity</div></div>
+    <div class="prof-stat"><div class="num">98%</div><div class="label">Match</div></div>
+    <div class="prof-stat"><div class="num">4.9</div><div class="label">Rating</div></div>
+    <div class="prof-stat"><div class="num">128</div><div class="label">Calls</div></div>
+  </div>
+
+  <div class="lbl">About</div>
+  <div class="card" style="margin:0 16px">
+    <div style="padding:14px 16px;font-size:13px;color:var(--t2);line-height:1.6">
+      🏠 <strong style="color:var(--t1)">Location:</strong> Tokyo, Japan<br>
+      💼 <strong style="color:var(--t1)">Occupation:</strong> Illustrator<br>
+      🎓 <strong style="color:var(--t1)">Studying:</strong> English, Italian<br>
+      🎯 <strong style="color:var(--t1)">Goal:</strong> Language exchange & cultural connection
+    </div>
+  </div>
+
+  <div class="lbl">Languages</div>
+  <div class="card" style="margin:0 16px">
+    <div style="padding:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 12px;border-bottom:1px solid rgba(255,255,255,.04)">
+        <span style="font-size:13px">🇯🇵 Japanese</span><span style="font-size:11px;color:var(--green);font-weight:600">Native</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 12px;border-bottom:1px solid rgba(255,255,255,.04)">
+        <span style="font-size:13px">🇬🇧 English</span><span style="font-size:11px;color:var(--accent2);font-weight:600">B2 — Intermediate</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 12px">
+        <span style="font-size:13px">🇮🇹 Italian</span><span style="font-size:11px;color:var(--orange);font-weight:600">A1 — Beginner</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lbl">Identity Verification</div>
+  <div class="card" style="margin:0 16px">
+    <div style="padding:16px;display:flex;align-items:center;gap:12px">
+      <div style="width:40px;height:40px;border-radius:12px;background:rgba(0,184,148,.15);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:18px">✓</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">Face Verified</div><div style="font-size:11px;color:var(--t3)">AI identity confirmed</div></div>
+      <div style="font-size:12px;font-weight:600;color:var(--green);background:rgba(0,184,148,.15);padding:4px 8px;border-radius:6px">98%</div>
+    </div>
+  </div>
+
+  <div class="bcta">
+    <button class="cbtn pk" onclick="goTo(3)">📹 Start AI Video Call</button>
+  </div>
+</div>
+
+<!-- ======== S6: PREMIUM ======== -->
+<div class="scr" id="s6">
+  <div class="sb"><span>18:30</span><span style="font-size:11px">📶 📡 🔋</span></div>
+  <div class="nb">
+    <div class="nbtn" onclick="goTo(1)">←</div>
+    <div class="nc"><div class="nt">👑 Premium</div></div>
+    <div style="width:38px"></div>
+  </div>
+
+  <div class="pre-hero">
+    <div class="pre-crown">👑</div>
+    <div class="pre-title">Go Premium</div>
+    <div class="pre-sub">Unlock the full Global Singles Call experience</div>
+  </div>
+
+  <div class="pre-price">
+    <div class="pre-amount">$1<span>/month</span></div>
+    <div class="pre-period">Less than a cup of coffee per month</div>
+  </div>
+
+  <div class="lbl">What You Get</div>
+  <div class="pre-features">
+    <div class="pre-feat"><span class="icon">📹</span><span class="text">Unlimited AI Video Calls</span></div>
+    <div class="pre-feat"><span class="icon">🌍</span><span class="text">30+ Language Real-Time Translation</span></div>
+    <div class="pre-feat"><span class="icon">🗺️</span><span class="text">Full Global Radar Access</span></div>
+    <div class="pre-feat"><span class="icon">🎯</span><span class="text">AI Matchmaking Priority</span></div>
+    <div class="pre-feat"><span class="icon">🛡️</span><span class="text">Advanced Safety Shield</span></div>
+    <div class="pre-feat"><span class="icon">🚫</span><span class="text">No Ads</span></div>
+    <div class="pre-feat"><span class="icon">⭐</span><span class="text">Premium Badge on Profile</span></div>
+    <div class="pre-feat"><span class="icon">🔓</span><span class="text">1080p HD Video Quality</span></div>
+    <div class="pre-feat"><span class="icon">🎙️</span><span class="text">AI Background Noise Cancellation</span></div>
+  </div>
+
+  <div class="bcta">
+    <button class="cbtn p" style="background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;box-shadow:0 8px 30px rgba(255,215,0,.3)">👑 Subscribe — Only $1/month</button>
+  </div>
+</div>
+
+<!-- ======== BOTTOM NAV ======== -->
+<div class="btm-nav" id="btmNav" style="display:none">
+  <div class="btm-item on" data-s="1" onclick="goTo(1)"><span class="bico">💕</span>Match</div>
+  <div class="btm-item" data-s="2" onclick="goTo(2)"><span class="bico">🗺️</span>Radar</div>
+  <div class="btm-item" data-s="3" onclick="goTo(3)"><span class="bico">📹</span>Call</div>
+  <div class="btm-item" data-s="4" onclick="goTo(4)"><span class="bico">🛡️</span>Safety</div>
+  <div class="btm-item" data-s="5" onclick="goTo(5)"><span class="bico">👤</span>Profile</div>
+</div>
+
+</div>
+
+<script>
+let cur=0;
+const phrases=[
+  {o:'今日はとても天气がいいですね！一緒に散歩しませんか？',t:'The weather is so nice today! Would you like to go for a walk together?',ol:'🇯🇵 Japanese',tl:'🇬🇧 English'},
+  {o:'私は東京のイラストレーターで、ジャズ音楽がとても好きです。',t:'I am an illustrator in Tokyo and I really love jazz music.',ol:'🇯🇵 Japanese',tl:'🇬🇧 English'},
+  {o:'あなたの絵は本当に素敵です！どこで勉強しましたか？',t:'Your illustrations are really wonderful! Where did you study?',ol:'🇯🇵 Japanese',tl:'🇬🇧 English'},
+  {o:'イタリア料理を作るのが趣味です。一緒に料理しませんか？',t:'Cooking Italian food is my hobby. Would you like to cook together?',ol:'🇯🇵 Japanese',tl:'🇬🇧 English'},
+  {o:'今週末、渋谷のジャズクラブに行く予定です。一起来ませんか？',t:"I'm planning to go to a jazz club in Shibuya this weekend. Want to join?",ol:'🇯🇵 Japanese',tl:'🇬🇧 English'},
+];
+let pi=0;
+
+function doGoogleLogin(){
+  document.getElementById('loginBtns').style.display='none';
+  document.getElementById('loginLoad').classList.add('on');
+  setTimeout(()=>{
+    document.getElementById('drwName').textContent='Alex Chen';
+    document.getElementById('drwEmail').textContent='alex@gmail.com';
+    document.getElementById('drwAv').innerHTML='🧑';
+    finishLogin();
+  },1800);
+}
+function doGuestLogin(){
+  document.getElementById('loginBtns').style.display='none';
+  document.getElementById('loginLoad').classList.add('on');
+  setTimeout(()=>{
+    document.getElementById('drwName').textContent='Guest User';
+    document.getElementById('drwEmail').textContent='guest@globalcall.app';
+    document.getElementById('drwAv').innerHTML='👤';
+    finishLogin();
+  },1000);
+}
+function finishLogin(){
+  const l=document.getElementById('login');
+  l.classList.remove('on');l.classList.add('off');
+  setTimeout(()=>{l.style.display='none';l.classList.remove('off')},500);
+  document.getElementById('s1').classList.add('on');
+  document.getElementById('btmNav').style.display='flex';
+  cur=1;updNav(1);
+}
+function doLogout(){
+  closeDrw();
+  document.getElementById('s'+cur).classList.remove('on');
+  document.getElementById('btmNav').style.display='none';
+  const l=document.getElementById('login');
+  l.style.display='';l.style.transform='none';l.classList.add('on');
+  document.getElementById('loginBtns').style.display='';
+  document.getElementById('loginLoad').classList.remove('on');
+  cur=0;
+}
+
+function openDrw(){document.getElementById('drw').classList.add('on');document.getElementById('dov').classList.add('on')}
+function closeDrw(){document.getElementById('drw').classList.remove('on');document.getElementById('dov').classList.remove('on')}
+
+function goTo(n){
+  if(n===cur||cur===0&&n!==1)return;
+  const c=document.getElementById('s'+cur);
+  const nx=document.getElementById('s'+n);
+  if(c){c.classList.remove('on');c.classList.add('off');setTimeout(()=>c.classList.remove('off'),500)}
+  nx.classList.add('on');cur=n;updNav(n);
+  if(n===3)startCall();
+}
+function updNav(n){
+  document.querySelectorAll('.drw-item[data-s]').forEach(i=>i.classList.toggle('active',i.dataset.s==n));
+  document.querySelectorAll('.btm-item[data-s]').forEach(i=>{i.classList.toggle('on',i.dataset.s==n)});
+  document.getElementById('btmNav').style.display=cur>=1?'flex':'none';
+}
+
+function startCall(){
+  pi=0;cycleSub();
+  let s=222;const d=document.getElementById('callDur');
+  if(window._callInt)clearInterval(window._callInt);
+  window._callInt=setInterval(()=>{s++;const m=Math.floor(s/60).toString().padStart(2,'0');const sec=(s%60).toString().padStart(2,'0');d.textContent=m+':'+sec},1000);
+}
+function cycleSub(){
+  if(cur!==3)return;
+  const p=phrases[pi%phrases.length];
+  document.getElementById('subOrig').innerHTML=`<span style="font-size:10px;color:var(--t3)">${p.ol}</span><br>${p.o}`;
+  document.getElementById('subTrans').innerHTML=`<span style="font-size:10px;color:var(--t3)">${p.tl}</span><br>${p.t}`;
+  pi++;
+  setTimeout(cycleSub,4000);
+}
+
+// PWA Service Worker
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
